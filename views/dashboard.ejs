@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family :'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h1>URL Shortener</h1>
+    <% if (typeof id !== 'undefined') { %>
+        <p>URL generated : <a href="/<%= id %>">http://localhost:3000/<%= id %></a></p>
+    <% } %>
+    <div>
+        <form method="POST" action="/url">
+            <label>Enter original url </label>
+            <input type="text" placeholder="https://example.com" name="url" >
+            <button type="submit">Generate</button>
+        </form>
+    </div>
+    <div>
+        <% if (typeof urls !== 'undefined' && urls.length > 0) { %>
+           <table>
+            <thead>
+                <th>S.No</th>
+                <th>Short URL</th>
+                <th>Original URL</th>
+                <th>Clicks</th>
+            </thead>
+            <tbody>
+                <% urls.forEach((url, index) => { %>
+                    <tr>
+                        <td><%= index + 1 %></td>
+                        <td><a href="/<%= url.shortID %>">http://localhost:3000/<%= url.shortID %></a></td>
+                        <td><%= url.redirectUrl %></td>
+                        <td><%= url.visitHistory.length %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+           </table>
+        <% } %>
+    </div>
+</body>
+</html>
